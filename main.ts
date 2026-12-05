@@ -1,8 +1,9 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-// Exactly one emoji for today's market: the melting face, written via its
-// unicode escape so this source file stays plain ASCII.
+// Exactly one emoji for today's market: the melting face (portfolios
+// melting through a capitulation day), written via its unicode escape
+// so this source file stays plain ASCII.
 const entryParts = [
   "\u{1FAE0}",
 ];
