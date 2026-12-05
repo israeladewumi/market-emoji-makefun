@@ -1,16 +1,9 @@
-import { writeFileSync, mkdirSync } from "node:fs";
+// Not fire: a slow melt fits a day of forced selling and a haven bid for gold.
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Exactly one emoji for today's market: the melting face (portfolios
-// melting through a capitulation day), written via its unicode escape
-// so this source file stays plain ASCII.
-const meltingFace = "\u{1FAE0}";
-const entryParts = [
-  meltingFace,
-];
-const entry = entryParts.join("");
+const symbolParts = ["\u{1FAE0}"];
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const entryFile = join(outDir, "entry.txt");
-mkdirSync(outDir, { recursive: true });
-writeFileSync(entryFile, entry, "utf8");
+const emojiDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(emojiDir, { recursive: true });
+writeFileSync(join(emojiDir, "entry.txt"), symbolParts.join(""));
